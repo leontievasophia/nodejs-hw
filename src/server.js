@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import { errors } from 'celebrate';
 
 import { connectMongoDB } from './db/connectMongoDB.js';
 import { logger } from './middleware/logger.js';
@@ -22,6 +23,9 @@ app.use(notesRoutes);
 
 // Обробка неіснуючих маршрутів
 app.use(notFoundHandler);
+
+// Обробка помилок валідації
+app.use(errors());
 
 // Глобальна обробка помилок
 app.use(errorHandler);
