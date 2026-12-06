@@ -4,18 +4,16 @@ import { celebrate } from 'celebrate';
 import {
   registerUser,
   loginUser,
-  logoutUser,
   refreshUserSession,
+  logoutUser,
 } from '../controllers/authController.js';
-import { authenticate } from '../middleware/authenticate.js';
+
 import {
   registerUserSchema,
   loginUserSchema,
 } from '../validations/authValidation.js';
 
 const router = Router();
-
-router.use('/notes', authenticate);
 
 router.post('/auth/register', celebrate(registerUserSchema), registerUser);
 
