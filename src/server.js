@@ -6,6 +6,7 @@ import cookieParser from 'cookie-parser';
 
 import authRoutes from './routes/authRoutes.js';
 import notesRoutes from './routes/notesRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 
 import { connectMongoDB } from './db/connectMongoDB.js';
 import { logger } from './middleware/logger.js';
@@ -25,6 +26,7 @@ app.use(cookieParser());
 // Підключення маршрутів
 app.use(authRoutes);
 app.use(notesRoutes);
+app.use(userRoutes);
 
 // Обробка неіснуючих маршрутів
 app.use(notFoundHandler);
